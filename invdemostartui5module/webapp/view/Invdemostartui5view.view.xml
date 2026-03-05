@@ -1,0 +1,297 @@
+<mvc:View controllerName="com.sap.sbpa.workshop.invdemostartui5module.controller.Invdemostartui5view"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:uxap="sap.uxap"
+    xmlns:forms="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core" 
+    xmlns:table="sap.ui.table"
+    xmlns:u="sap.ui.unified"
+    xmlns:upload="sap.m.upload" 
+    xmlns:plugins="sap.m.plugins"
+    xmlns:f="sap.f"
+    xmlns="sap.m">
+    
+    <uxap:ObjectPageLayout id="ObjectPageLayout"
+        upperCaseAnchorBar="false"
+        showAnchorBarPopover="false"
+        enableLazyLoading="true"
+        showFooter="true">
+        
+        <!-- 1. Header Title -->
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle id="_IDGenObjectPageDynamicHeaderTitle">
+                <uxap:heading>
+                    <Title text="{i18n>viewTitle}" wrapping="true"/>
+                </uxap:heading>
+                <uxap:navigationActions>
+                    <Button icon="sap-icon://full-screen" type="Transparent"/>
+                    <Button icon="sap-icon://decline" type="Transparent"/>
+                </uxap:navigationActions>
+                <uxap:actions>
+                    <Button text="{i18n>btnEdit}" type="Emphasized" press="onEditPress"/>
+                    <Button text="{i18n>btnDelete}" type="Default" press="onDeletePress"/>
+                    <Button icon="sap-icon://action" type="Transparent"/>
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <!-- 2. Header Content -->
+        <uxap:headerContent>
+            <FlexBox wrap="Wrap" alignItems="Start">
+                <Avatar src="sap-icon://product" displaySize="L" class="sapUiSmallMarginEnd"/>
+                <layout:VerticalLayout class="sapUiSmallMarginEnd">
+                    <ObjectAttribute title="{i18n>labelRequestorName}" text="9Tang" />
+                    <ObjectAttribute title="{i18n>labelDept}" text="The Atlantis" />
+                    <ObjectAttribute title="{i18n>labelEmail}" text="nattawat@theatlantis.co.th"/>
+                </layout:VerticalLayout>
+            </FlexBox>
+        </uxap:headerContent>
+
+        <!-- 3. Sections -->
+        <uxap:sections>
+            
+            <!-- Section 1: Information -->
+            <uxap:ObjectPageSection titleUppercase="false" title="{i18n>sectionInformation}">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection titleUppercase="false">
+                        <uxap:blocks>
+                            <forms:SimpleForm id="MainHeaderContentForm"
+                                editable="true"
+                                labelSpanXL="4"
+                                labelSpanL="4"
+                                labelSpanM="12"
+                                labelSpanS="12"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="1"
+                                emptySpanXL="2"
+                                emptySpanL="2"
+                                emptySpanM="2"
+                                layout="ResponsiveGridLayout">
+                                <forms:content>
+                                    <core:Title id="MainHeaderContentTitleRequestor" text="{i18n>titleRequestorInfo}"/>
+                                    
+                                    <Label text="{i18n>labelDocType}" labelFor="MainHeaderContentValueTel"/>
+                                    <Input id="MainHeaderContentValueTel" value="{HDModel>/TypeDoc}" tooltip='กรุณาใส่เฉพาะตัวเลขเท่านั้น'/>
+                                    
+                                    <Label text="{i18n>labelComCode}" labelFor="MainHeaderContentValueComCode"/>
+                                    <Input id="MainHeaderContentValueComCode" value="{HDModel>/ComCode}"/>
+                                    
+                                    <Label text="{i18n>labelPayCondition}" labelFor="MainHeaderContentValuePayCondition"/>
+                                    <Input id="MainHeaderContentValuePayCondition" value="{HDModel>/PayCondition}"/>
+                                    
+                                    <Label text="{i18n>labelBillDate}" labelFor="MainHeaderContentValueBillDate"/>
+                                    <DatePicker id="MainHeaderContentValueBillDate" required="true" 
+                                            value="{
+                                                'path':'HDModel>/BillDate',
+                                                'type':'sap.ui.model.type.Date',
+                                                'formatOptions': {
+                                                    'pattern': 'dd.MM.yyyy'
+                                                }
+                                            }" />
+                                    
+                                    <Label text="{i18n>labelDueDate}" labelFor="MainHeaderContentValueDueDate"/>
+                                    <DatePicker id="MainHeaderContentValueDueDate" required="true" 
+                                            value="{
+                                                'path':'HDModel>/DueDate',
+                                                'type':'sap.ui.model.type.Date',
+                                                'formatOptions': {
+                                                    'pattern': 'dd.MM.yyyy'
+                                                }
+                                            }" />
+                                    
+                                    <Label text="{i18n>labelDocDate}" labelFor="MainHeaderContentValueDocDate"/>
+                                    <DatePicker id="MainHeaderContentValueDocDate" required="true" 
+                                            value="{
+                                                'path':'HDModel>/DocDate',
+                                                'type':'sap.ui.model.type.Date',
+                                                'formatOptions': {
+                                                    'pattern': 'dd.MM.yyyy'
+                                                }
+                                            }" />
+
+                                    <Label text="{i18n>labelRequestType}" visible="{HDModel>/HeaderStateStart}"/>        
+                                    <ComboBox
+                                            id="MainHeaderContentValueRequestType"
+                                            change="onChangeRequestType"
+                                            selectedKey="{HDModel>/ReqTyDDKey}"
+                                            value="{HDModel>/ReqTyDDValue}"
+                                            items="{
+                                                path: 'ReqTyDDModel>/results'
+                                            }"
+                                            required="true"
+                                            visible="{HDModel>/HeaderStateStart}">
+                                        <core:ListItem key="{ReqTyDDModel>Key}" text="{ReqTyDDModel>Description}"/>
+                                    </ComboBox>
+
+                                    <core:Title id="MainHeaderContentTitleRequest" text="{i18n>titleRequestInfo}"/>
+                                    
+                                    <Label text="{i18n>labelRequestId}" />
+                                    <Text text="{HDModel>/RequestId}"/>
+                                    
+                                    <Label text="{i18n>labelRequestDate}" />
+                                    <Text text="{HDModel>/CreateOn}"/>
+                                    
+                                    <Label text="{i18n>labelDocHeaderText}" labelFor="MainHeaderContentValueDocHeaderText"/>
+                                    <TextArea id="MainHeaderContentValueDocHeaderText"
+                                            fieldGroupIds="HD"
+                                            value="{HDModel>/DocHeaderText}"
+                                            placeholder="{i18n>phDocHeaderText}"
+                                            required="true"
+                                            showExceededText="true"
+                                            maxLength="1000"
+                                            cols="70" rows="4"/>
+                                </forms:content>
+                            </forms:SimpleForm>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- Section 2: Inventory -->
+            <uxap:ObjectPageSection titleUppercase="false" title="{i18n>sectionInventory}">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection titleUppercase="false" title="{HDModel>/InventoryTitle}">
+                        <uxap:blocks>
+                            <Table id="inventoryTable" items="{/Inventory}">
+                                <columns>
+                                    <Column visible="{HDModel>/isProductVisible}">
+                                        <Text text="{i18n>colProductId}"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="{i18n>colDescription}"/>
+                                    </Column>
+                                    <Column visible="{HDModel>/isProductVisible}">
+                                        <Text text="{i18n>colWarehouse}"/>
+                                    </Column>
+                                    <Column visible="{HDModel>/isServiceVisible}">
+                                        <Text text="{i18n>colServiceDate}"/>
+                                    </Column>
+                                    <Column hAlign="End">
+                                        <Text text="{i18n>colQuantity}"/>
+                                    </Column>
+                                    <Column visible="{HDModel>/isProductVisible}">
+                                        <Text text="{i18n>colUnit}"/>
+                                    </Column>
+                                    <Column hAlign="End" visible="{HDModel>/isServiceVisible}">
+                                        <Text text="{i18n>colRate}"/>
+                                    </Column>
+                                    <Column hAlign="End">
+                                        <Text text="{i18n>colTotalAmount}"/>
+                                    </Column>
+                                    <Column visible="{HDModel>/isServiceVisible}">
+                                        <Text text="{i18n>colCostCenter}"/>
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{ProductID}"/>
+                                            <Text text="{Description}"/>
+                                            <Text text="{Warehouse}"/>
+                                            <Text text="{ServiceDate}"/>
+                                            <Text text="{Quantity}"/>
+                                            <Text text="{Unit}"/>
+                                            <Text text="{Rate}"/>
+                                            <Text text="{TotalAmount}"/>
+                                            <Text text="{CostCenter}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- Section 3: Attachment -->
+            <uxap:ObjectPageSection titleUppercase="false" title="{i18n>sectionAttachment}">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection titleUppercase="false" title="{i18n>sectionAttachment}" visible="{HDModel>/SectionVisible}" >
+                        <uxap:blocks>
+                            <Table
+                                id="table-uploadSet"
+                                sticky="ColumnHeaders,HeaderToolbar"
+                                width="auto"
+                                items="{path: 'documents>/items', templateShareable: false}">
+                                <headerToolbar>
+                                    <OverflowToolbar>
+                                        <Title text="{i18n>titleDocuments} ({= ${documents>/countingItems}})" level="H2"/>
+                                        <ToolbarSpacer />
+                                        <upload:ActionsPlaceholder id="uploadButton" placeholderFor="UploadButtonPlaceholder" visible="{documents>/uploadBtn}"/>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <dependents>
+                                    <plugins:UploadSetwithTable
+                                        id="uploadSetWithTablePlugin"
+                                        uploadUrl="/uploadFiles"
+                                        beforeUploadStarts="onBeforeUploadStarts"
+                                        itemRenamed="onDocumentRenamedSuccess"
+                                        uploadCompleted="onUploadCompleted"
+                                        onActivated="onPluginActivated"
+                                        actions="uploadButton"
+                                        fileTypes="{documents>/fileTypes}"
+                                        maxFileSize="{documents>/maxFileSize}"
+                                        fileTypeMismatch="onFileTypeMismatch"
+                                        fileSizeExceeded="onFileSizeExceed">
+                                        <plugins:rowConfiguration>
+                                            <upload:UploadItemConfiguration
+                                                fileNamePath="fileName"
+                                                mediaTypePath="mediaType"
+                                                urlPath="url"
+                                                previewablePath="previewable"
+                                                fileSizePath="fileSize"
+                                                isTrustedSourcePath="trustedSource"/>
+                                        </plugins:rowConfiguration>
+                                    </plugins:UploadSetwithTable>
+                                </dependents>
+                                <columns>
+                                    <Column importance="High">
+                                        <header>
+                                            <Label text="{i18n>colFileName}" />
+                                        </header>
+                                    </Column>
+                                    <Column importance="High" visible="{documents>/deleteBtn}"/>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <HBox>
+                                                <core:Icon
+                                                    src="{parts: ['documents>mediaType', 'documents>fileName'], formatter: '.getIconSrc' }"
+                                                    class="sapMUSTItemImage sapMUSTItemIcon"/>
+                                                <VBox class="sapUiTinyMargin sapUiSmallMarginBegin">
+                                                    <Link
+                                                        text="{documents>fileName}"
+                                                        press="onLinkPress"
+                                                        class="sapUiTinyMarginBottom"/>
+                                                </VBox>
+                                            </HBox>
+                                            <Button visible="{documents>/deleteBtn}"
+                                                class="sapUiTinyMarginBegin"
+                                                type="Transparent"
+                                                icon="sap-icon://decline"
+                                                press="onRemoveHandler"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+
+        <!-- Footer -->
+        <uxap:footer>
+            <OverflowToolbar>
+                <Button icon="sap-icon://message-popup" text="5" type="Transparent"/>
+                <ToolbarSpacer/>
+                <Button text="{i18n>btnSave}" type="Accept"/>
+                <Button text="{i18n>btnCancel}" type="Reject"/>
+            </OverflowToolbar>
+        </uxap:footer>
+
+    </uxap:ObjectPageLayout>
+</mvc:View>
